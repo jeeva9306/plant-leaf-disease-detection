@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Leaf - PlantCare AI</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#f3f8ed,#dcebd2);
+    color:#204b30;
+    min-height:100vh;
+}
+header{
+    background:white;
+    padding:22px 8%;
+    box-shadow:0 3px 15px #0000000d;
+}
+.logo{font-size:24px;font-weight:bold;color:#175c32}
+.container{
+    max-width:650px;
+    margin:75px auto;
+    padding:20px;
+}
+.card{
+    background:white;
+    padding:45px 35px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 40px #214b2515;
+}
+.icon{font-size:65px;margin-bottom:18px}
+h1{font-size:32px;color:#205b34;margin-bottom:14px}
+p{color:#718573;line-height:1.7;margin-bottom:28px}
+input[type=file]{
+    width:100%;
+    padding:18px;
+    background:#f5faf1;
+    border:2px dashed #a8c99b;
+    border-radius:13px;
+    margin-bottom:22px;
+}
+button{
+    background:#176333;
+    color:white;
+    border:0;
+    padding:15px 35px;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+button:hover{background:#104b29}
+.back{
+    display:inline-block;
+    margin-top:25px;
+    color:#39744a;
+    text-decoration:none;
+    font-weight:bold;
+}
+@media(max-width:600px){
+    .container{margin:35px auto}
+    .card{padding:35px 20px}
+    h1{font-size:27px}
+}
+</style>
+</head>
+
+<body>
+<header>
+    <div class="logo">🌿 PlantCare AI</div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <div class="icon">🍃</div>
+
+        <h1>Upload Leaf Image</h1>
+
+        <p>
+            Select a clear image of your plant leaf.
+            Our AI model will analyze it and identify the disease.
+        </p>
+
+        <form action="/predict" method="POST" enctype="multipart/form-data">
+            <input type="file" name="leaf_image" accept="image/*" required>
+            <br>
+            <button type="submit">Detect Disease →</button>
+        </form>
+
+        <a class="back" href="/">← Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>
