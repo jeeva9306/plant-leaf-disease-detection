@@ -21,6 +21,9 @@ with open("class_names.json", "r") as f:
 @app.route("/")
 def home():
     return render_template("index.html")
+    @app.route("/upload")
+def upload():
+    return render_template("upload.html")
 
 @app.route("/predict", methods=["POST"])
 def predict():
