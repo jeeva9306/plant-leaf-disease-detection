@@ -15,15 +15,19 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 model = tf.keras.models.load_model(MODEL_PATH)
 
-with open("class_names.json", "r") as f:
+with open(os.path.join(BASE_DIR, "class_names.json"), "r") as f:
     class_names = json.load(f)
+
 
 @app.route("/")
 def home():
     return render_template("index.html")
-    @app.route("/upload")
+
+
+@app.route("/upload")
 def upload():
     return render_template("upload.html")
+
 
 @app.route("/predict", methods=["POST"])
 def predict():
@@ -49,6 +53,7 @@ def predict():
     disease_name = disease_name.replace("___", " - ").replace("_", " ")
 
     return render_template("result.html", disease_name=disease_name)
+
 
 if __name__ == "__main__":
     app.run(debug=True)
