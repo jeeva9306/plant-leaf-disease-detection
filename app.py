@@ -8,9 +8,9 @@ from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 
-MODEL_PATH = "plant_leaf_disease_model.keras"
-UPLOAD_FOLDER = "static/uploads"
-
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "plant_leaf_disease_model.keras")
+UPLOAD_FOLDER = "/tmp/uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 model = tf.keras.models.load_model(MODEL_PATH)
