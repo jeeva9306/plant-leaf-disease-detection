@@ -43,6 +43,7 @@ def predict():
     predicted_class = int(np.argmax(prediction))
 
     disease_name = class_names[predicted_class]
+    disease_name = disease_name.replace("___", " - ").replace("_", " ")
 
     return render_template("result.html", disease_name=disease_name)
 
