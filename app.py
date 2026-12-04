@@ -8,7 +8,7 @@ from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 
-MODEL_PATH = "model/plant_leaf_disease_model.keras"
+MODEL_PATH = "plant_leaf_disease_model.keras"
 UPLOAD_FOLDER = "static/uploads"
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
