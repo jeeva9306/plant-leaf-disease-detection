@@ -67,10 +67,52 @@
                 font-size: 15px;
             }
         }
+        header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #245b3b;
+}
+
+nav a {
+    text-decoration: none;
+    color: #385b46;
+    margin-left: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #76a879;
+}
     </style>
 </head>
 
 <body>
+    <header>
+    <div class="logo">🌿 PlantCare AI</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/info#about">About</a>
+        <a href="/info#how">How It Works</a>
+        <a href="/info#contact">Contact</a>
+    </nav>
+</header>
 
     <div class="container">
 
