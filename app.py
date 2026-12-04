@@ -27,6 +27,9 @@ def home():
 @app.route("/upload")
 def upload():
     return render_template("upload.html")
+    @app.route("/info")
+def info():
+    return render_template("info.html")
 
 
 @app.route("/predict", methods=["POST"])
