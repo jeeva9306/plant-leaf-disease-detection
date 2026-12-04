@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - PlantCare AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f8f1;
+            color: #294b36;
+        }
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #245b3b;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #385b46;
+            margin-left: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #76a879;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+
+        .hero h1 {
+            color: #245b3b;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #718477;
+            line-height: 1.7;
+        }
+
+        .content {
+            max-width: 950px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin-bottom: 22px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(35,80,48,0.06);
+        }
+
+        .card h2 {
+            color: #28613e;
+            margin-bottom: 15px;
+        }
+
+        .card p, .card li {
+            color: #718477;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .card ul {
+            padding-left: 22px;
+        }
+
+        footer {
+            background: white;
+            text-align: center;
+            padding: 25px;
+            color: #718477;
+            margin-top: 35px;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                text-align: center;
+                line-height: 2.5;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌿 PlantCare AI</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/info#about">About</a>
+        <a href="/info#how">How It Works</a>
+        <a href="/info#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>About PlantCare AI</h1>
+    <p>Smart Plant Leaf Disease Detection Using Artificial Intelligence</p>
+</div>
+
+<div class="content">
+
+    <div class="card" id="about">
+        <h2>🌱 About This Project</h2>
+        <p>
+            PlantCare AI is an Artificial Intelligence based
+            Plant Leaf Disease Detection and Identification System.
+            It helps identify plant leaf diseases by analyzing
+            an uploaded leaf image using a trained AI model.
+        </p>
+    </div>
+
+    <div class="card" id="how">
+        <h2>🍃 How It Works</h2>
+        <ul>
+            <li>Open the PlantCare AI website.</li>
+            <li>Click the Get Started button.</li>
+            <li>Upload a clear plant leaf image.</li>
+            <li>Click the Detect Disease button.</li>
+            <li>View the predicted disease name.</li>
+        </ul>
+    </div>
+
+    <div class="card" id="technology">
+        <h2>💻 Technologies Used</h2>
+        <ul>
+            <li>Python</li>
+            <li>Flask Framework</li>
+            <li>TensorFlow and Keras</li>
+            <li>NumPy</li>
+            <li>HTML and CSS</li>
+            <li>Artificial Intelligence</li>
+        </ul>
+    </div>
+
+    <div class="card" id="contact">
+        <h2>📩 Contact</h2>
+        <p>
+            Project Name: Plant Leaf Disease Detection
+            and Identification System
+        </p>
+        <p>
+            Project Platform: PlantCare AI
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    © 2027 PlantCare AI | Plant Leaf Disease Detection System
+</footer>
+
+</body>
+</html>
