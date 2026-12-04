@@ -3,195 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PlantCare AI - Leaf Disease Detection</title>
+
+    <title>PlantCare AI</title>
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            scroll-behavior: smooth;
         }
 
         body {
             font-family: Arial, sans-serif;
-            background: #f3f8f1;
-            color: #244332;
+            background: linear-gradient(135deg, #eaf5e8, #d5e9d2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
-        header {
-            background: #ffffff;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
-            flex-wrap: wrap;
-            gap: 15px;
+        .container {
+            text-align: center;
+            padding: 30px;
         }
 
         .logo {
-            font-size: 23px;
+            font-size: 38px;
             font-weight: bold;
             color: #245b3b;
+            margin-bottom: 20px;
         }
 
-        nav a {
-            text-decoration: none;
-            color: #385b46;
-            margin-left: 25px;
-            font-size: 15px;
-            font-weight: 600;
+        .subtitle {
+            color: #617966;
+            font-size: 17px;
+            margin-bottom: 40px;
         }
 
-        nav a:hover {
-            color: #76a879;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 75px 20px 35px;
-        }
-
-        .tag {
+        .get-started {
             display: inline-block;
-            background: #e0efdf;
-            color: #39764b;
-            padding: 9px 18px;
-            border-radius: 30px;
-            font-size: 13px;
-            margin-bottom: 22px;
-        }
-
-        h1 {
-            font-size: 42px;
-            color: #24563a;
-            margin-bottom: 18px;
-        }
-
-        .hero p {
-            color: #718477;
-            line-height: 1.7;
-            font-size: 16px;
-        }
-
-        .upload-card {
-            background: white;
-            max-width: 650px;
-            margin: 35px auto 70px;
-            padding: 40px;
-            border-radius: 22px;
-            box-shadow: 0 12px 35px rgba(35,80,48,0.09);
-            text-align: center;
-        }
-
-        .upload-icon {
-            font-size: 48px;
-            margin-bottom: 15px;
-        }
-
-        .upload-card h2 {
-            color: #285b3c;
-            margin-bottom: 12px;
-        }
-
-        .upload-card p {
-            color: #829186;
-            margin-bottom: 25px;
-            font-size: 14px;
-        }
-
-        input[type="file"] {
-            width: 100%;
-            padding: 18px;
-            background: #f5faf3;
-            border: 2px dashed #a5c6a5;
-            border-radius: 12px;
-            margin-bottom: 22px;
-            color: #49664f;
-        }
-
-        button {
             background: #28613e;
             color: white;
-            border: none;
-            padding: 15px 38px;
-            border-radius: 10px;
-            font-size: 16px;
+            text-decoration: none;
+            padding: 17px 48px;
+            border-radius: 35px;
+            font-size: 18px;
             font-weight: bold;
-            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(40, 97, 62, 0.2);
+            transition: 0.3s;
         }
 
-        button:hover {
+        .get-started:hover {
             background: #19482c;
-        }
-        .get-started {
-    display: inline-block;
-    background: #28613e;
-    color: white;
-    text-decoration: none;
-    padding: 15px 35px;
-    border-radius: 30px;
-    font-size: 16px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.get-started:hover {
-    background: #19482c;
-    transform: translateY(-3px);
-}
-
-        section.info {
-            padding: 65px 10%;
-            text-align: center;
-            background: #e8f1e5;
-            margin-top: 35px;
+            transform: translateY(-4px);
         }
 
-        section.info h2 {
-            color: #285b3c;
-            margin-bottom: 18px;
-            font-size: 28px;
-        }
-
-        section.info p {
-            color: #657a69;
-            line-height: 1.8;
-            max-width: 750px;
-            margin: auto;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #718477;
-            background: white;
-            font-size: 14px;
-        }
-
-        @media(max-width: 650px) {
-            header {
-                justify-content: center;
-            }
-
-            nav {
-                text-align: center;
-                line-height: 2.5;
-            }
-
-            nav a {
-                margin: 0 8px;
-                font-size: 13px;
-            }
-
-            h1 {
+        @media(max-width: 600px) {
+            .logo {
                 font-size: 30px;
             }
 
-            .upload-card {
-                margin: 25px 15px 50px;
-                padding: 25px;
+            .subtitle {
+                font-size: 15px;
             }
         }
     </style>
@@ -199,76 +72,19 @@
 
 <body>
 
-<header>
-    <div class="logo">🌿 PlantCare AI</div>
+    <div class="container">
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#how">How It Works</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
+        <div class="logo">🌿 PlantCare AI</div>
 
-<div class="hero" id="home">
-    <div class="tag">🌱 AI Powered Plant Protection</div>
+        <p class="subtitle">
+            Plant Leaf Disease Detection System
+        </p>
 
-    <h1>Plant Leaf Disease<br>Detection System</h1>
+        <a href="/upload" class="get-started">
+            Get Started →
+        </a>
 
-    <p>
-        Identify plant leaf diseases easily using Artificial Intelligence.<br>
-        Upload a leaf image and let our AI model analyze it.
-    </p>
-</div>
-    <br><br>
-<a href="/upload" class="get-started">Get Started →</a>
-
-<div class="upload-card">
-    <div class="upload-icon">🍃</div>
-
-    <h2>Upload Leaf Image</h2>
-
-    <p>Select a clear image of a plant leaf to detect its disease.</p>
-
-    <form action="/predict" method="POST" enctype="multipart/form-data">
-
-        <input type="file"
-               name="leaf_image"
-               accept="image/*"
-               required>
-
-        <br>
-
-        <button type="submit">Detect Disease →</button>
-
-    </form>
-</div>
-
-<section class="info" id="about">
-    <h2>About This Project</h2>
-    <p>
-        PlantCare AI is an AI-based system designed to identify
-        plant leaf diseases from uploaded images using a trained
-        machine learning model.
-    </p>
-</section>
-
-<section class="info" id="how">
-    <h2>How It Works</h2>
-    <p>
-        Upload a plant leaf image, submit it for AI analysis,
-        and view the predicted disease name.
-    </p>
-</section>
-
-<section class="info" id="contact">
-    <h2>Contact</h2>
-    <p>Plant Leaf Disease Detection and Identification System</p>
-</section>
-
-<footer>
-    © 2027 PlantCare AI | Plant Leaf Disease Detection System
-</footer>
+    </div>
 
 </body>
 </html>
