@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Result</title>
+    <style>
+        body {
+            background: #e8f5e9;
+            font-family: Arial;
+            text-align: center;
+            padding: 50px;
+        }
+        .box {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: auto;
+        }
+        h1 { color: #1b5e20; }
+        h2 { color: #2e7d32; }
+        a {
+            background: #1b5e20;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Plant Leaf Disease Detection</h1>
+        <h2>Prediction Result</h2>
+        <p>Detected Disease:</p>
+        <h2>{{ disease_name }}</h2>
+        <br>
+        <a href="/">Upload Another Image</a>
+    </div>
+</body>
+</html>
