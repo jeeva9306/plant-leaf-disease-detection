@@ -98,6 +98,37 @@ nav a {
 
 nav a:hover {
     color: #76a879;
+    @media (max-width: 600px) {
+    header {
+        position: absolute;
+        flex-direction: column;
+        justify-content: center;
+        padding: 15px 10px;
+        gap: 16px;
+    }
+
+    header .logo {
+        font-size: 25px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 12px 18px;
+        width: 100%;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .container {
+        padding: 30px 15px;
+    }
+}
 }
     </style>
 </head>
