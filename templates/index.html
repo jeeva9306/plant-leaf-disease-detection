@@ -189,6 +189,27 @@ header, .container {
     position: relative;
     z-index: 2;
 }
+        body::before {
+    content: "🍃";
+    position: absolute;
+    top: 130px;
+    right: -15px;
+    font-size: 145px;
+    opacity: 0.22;
+    transform: rotate(-35deg);
+    pointer-events: none;
+}
+
+body::after {
+    content: "🍃";
+    position: absolute;
+    bottom: 10px;
+    left: -25px;
+    font-size: 160px;
+    opacity: 0.22;
+    transform: rotate(35deg);
+    pointer-events: none;
+}
     </style>
 </head>
 
