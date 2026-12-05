@@ -5,6 +5,7 @@ from PIL import Image
 import os
 import json
 import uuid
+import base64
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
