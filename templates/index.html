@@ -154,6 +154,41 @@ nav a:hover {
     }
 }
 }
+        body {
+    background:
+        radial-gradient(ellipse at top right, #d8efc7 0%, transparent 38%),
+        radial-gradient(ellipse at bottom left, #cce8b5 0%, transparent 40%),
+        linear-gradient(135deg, #f4fbea, #e0f2d5, #f0f9e9);
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "🌿";
+    position: absolute;
+    top: 150px;
+    right: -25px;
+    font-size: 130px;
+    opacity: 0.18;
+    transform: rotate(-25deg);
+    pointer-events: none;
+}
+
+body::after {
+    content: "🌿";
+    position: absolute;
+    bottom: 15px;
+    left: -30px;
+    font-size: 150px;
+    opacity: 0.18;
+    transform: rotate(35deg);
+    pointer-events: none;
+}
+
+header, .container {
+    position: relative;
+    z-index: 2;
+}
     </style>
 </head>
 
