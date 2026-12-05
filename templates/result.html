@@ -15,86 +15,142 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f3f8f1;
+            background: linear-gradient(135deg, #f2f8ed, #e2efdc);
             min-height: 100vh;
             color: #244332;
         }
 
         header {
-            background: white;
+            background: rgba(255,255,255,0.95);
             padding: 22px 8%;
             box-shadow: 0 3px 15px rgba(0,0,0,0.05);
         }
 
         .logo {
-            font-size: 23px;
+            font-size: 24px;
             font-weight: bold;
             color: #245b3b;
         }
 
         .container {
-            max-width: 650px;
-            margin: 90px auto;
+            max-width: 900px;
+            margin: 55px auto;
             padding: 20px;
         }
 
         .result-card {
             background: white;
-            padding: 50px 30px;
+            padding: 40px;
             border-radius: 22px;
-            text-align: center;
             box-shadow: 0 12px 35px rgba(35,80,48,0.09);
         }
 
-        .icon {
-            font-size: 65px;
-            margin-bottom: 20px;
+        .top-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .main-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
         }
 
         h1 {
             color: #285b3c;
-            font-size: 30px;
-            margin-bottom: 15px;
+            font-size: 32px;
+            margin-bottom: 12px;
         }
 
         .subtitle {
             color: #829186;
-            margin-bottom: 30px;
+            font-size: 15px;
         }
 
         .disease-box {
-            background: #edf6e9;
-            border: 1px solid #d5e8d1;
-            padding: 25px;
-            border-radius: 15px;
-            margin-bottom: 30px;
+            background: #eaf5e6;
+            border: 1px solid #d1e6cc;
+            padding: 30px;
+            border-radius: 17px;
+            text-align: center;
+            margin-bottom: 35px;
         }
 
         .disease-label {
             color: #66816b;
             font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
             margin-bottom: 12px;
         }
 
         .disease-name {
             color: #245b3b;
-            font-size: 23px;
+            font-size: 29px;
             font-weight: bold;
             overflow-wrap: anywhere;
         }
 
-        a {
+        .details-heading {
+            color: #245b3b;
+            font-size: 25px;
+            margin-bottom: 22px;
+        }
+
+        .detail-section {
+            background: #fbfdf9;
+            border: 1px solid #e1ecdd;
+            border-radius: 14px;
+            padding: 23px;
+            margin-bottom: 18px;
+        }
+
+        .detail-section h2 {
+            color: #28613e;
+            font-size: 19px;
+            margin-bottom: 13px;
+        }
+
+        .detail-section p {
+            color: #5c7061;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .detail-section ul {
+            padding-left: 22px;
+            color: #5c7061;
+        }
+
+        .detail-section li {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 6px;
+        }
+
+        .farmer-tips {
+            background: #edf6e9;
+            border-left: 5px solid #4d8b58;
+        }
+
+        .button-area {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .button {
             display: inline-block;
             text-decoration: none;
             background: #28613e;
             color: white;
-            padding: 15px 32px;
+            padding: 16px 35px;
             border-radius: 10px;
             font-weight: bold;
+            transition: 0.3s;
         }
 
-        a:hover {
+        .button:hover {
             background: #19482c;
+            transform: translateY(-3px);
         }
 
         footer {
@@ -106,11 +162,12 @@
 
         @media(max-width: 600px) {
             .container {
-                margin: 45px auto;
+                margin: 25px auto;
+                padding: 12px;
             }
 
             .result-card {
-                padding: 35px 20px;
+                padding: 25px 17px;
             }
 
             h1 {
@@ -118,7 +175,15 @@
             }
 
             .disease-name {
-                font-size: 20px;
+                font-size: 22px;
+            }
+
+            .details-heading {
+                font-size: 22px;
+            }
+
+            .detail-section {
+                padding: 18px;
             }
         }
     </style>
@@ -134,17 +199,23 @@
 
     <div class="result-card">
 
-        <div class="icon">🍃</div>
+        <div class="top-section">
 
-        <h1>Analysis Completed!</h1>
+            <div class="main-icon">🍃</div>
 
-        <p class="subtitle">
-            Your plant leaf has been successfully analyzed.
-        </p>
+            <h1>Analysis Completed!</h1>
+
+            <p class="subtitle">
+                Your plant leaf has been successfully analyzed.
+            </p>
+
+        </div>
 
         <div class="disease-box">
 
-            <div class="disease-label">DETECTED DISEASE</div>
+            <div class="disease-label">
+                DETECTED DISEASE
+            </div>
 
             <div class="disease-name">
                 {{ disease_name }}
@@ -152,7 +223,70 @@
 
         </div>
 
-        <a href="/">← Analyze Another Leaf</a>
+        <h2 class="details-heading">
+            🌱 Disease Information & Plant Care
+        </h2>
+
+        <div class="detail-section">
+            <h2>📖 About This Disease</h2>
+            <p>{{ disease_info.about }}</p>
+        </div>
+
+        <div class="detail-section">
+            <h2>🔍 Causes of Disease</h2>
+            <ul>
+                {% for item in disease_info.causes %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="detail-section">
+            <h2>🍂 Symptoms</h2>
+            <ul>
+                {% for item in disease_info.symptoms %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="detail-section">
+            <h2>🌿 How It Spreads</h2>
+            <p>{{ disease_info.spread }}</p>
+        </div>
+
+        <div class="detail-section">
+            <h2>🛡️ Prevention Methods</h2>
+            <ul>
+                {% for item in disease_info.prevention %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="detail-section">
+            <h2>💧 Treatment & Fertilizers</h2>
+            <ul>
+                {% for item in disease_info.treatment %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="detail-section farmer-tips">
+            <h2>👨‍🌾 Farmer Care Tips</h2>
+            <ul>
+                {% for item in disease_info.tips %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="button-area">
+            <a href="/upload" class="button">
+                ← Analyze Another Leaf
+            </a>
+        </div>
 
     </div>
 
