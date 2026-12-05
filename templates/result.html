@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PlantCare AI - Scientific Analysis</title>
+
+<title>PlantCare AI - Analysis Report</title>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -80,7 +81,6 @@ header span {
 }
 
 .leaf-area {
-    position: relative;
     width: 100%;
     background: #e5f1e5;
     border-radius: 12px;
@@ -94,34 +94,11 @@ header span {
     object-fit: contain;
 }
 
-.marker {
-    position: absolute;
-    width: 48px;
-    height: 48px;
-    border: 3px solid #e65d45;
-    border-radius: 50%;
-    box-shadow: 0 0 0 5px rgba(230, 93, 69, 0.15);
-}
-
-.marker.one {
-    top: 28%;
-    left: 30%;
-}
-
-.marker.two {
-    top: 55%;
-    left: 62%;
-}
-
-.marker.three {
-    top: 70%;
-    left: 40%;
-}
-
 .marker-label {
     color: #a34535;
     font-size: 12px;
     margin-top: 12px;
+    line-height: 1.5;
 }
 
 .result-name {
@@ -129,6 +106,7 @@ header span {
     padding: 20px;
     border-radius: 12px;
     margin-bottom: 18px;
+    overflow-wrap: anywhere;
 }
 
 .result-name small {
@@ -158,7 +136,6 @@ header span {
 
 .progress-fill {
     height: 100%;
-    width: {{ confidence }};
     background: #32965a;
     border-radius: 20px;
 }
@@ -174,6 +151,7 @@ header span {
 .chart-box {
     position: relative;
     height: 290px;
+    width: 100%;
 }
 
 .info-section {
@@ -182,18 +160,17 @@ header span {
 
 .info-section h3 {
     color: #24623c;
-    margin: 18px 0 8px;
+    margin: 22px 0 10px;
 }
 
-.info-section p {
-    line-height: 1.7;
+.info-section p,
+.info-section li {
+    line-height: 1.8;
     color: #53665a;
 }
 
 .info-section ul {
     padding-left: 22px;
-    color: #53665a;
-    line-height: 1.8;
 }
 
 .note {
@@ -215,12 +192,18 @@ header span {
     text-decoration: none;
     border-radius: 9px;
     margin-top: 15px;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #123d26;
 }
 
 footer {
     text-align: center;
     padding: 25px;
     color: #728477;
+    font-size: 14px;
 }
 
 @media(max-width: 800px) {
@@ -230,6 +213,14 @@ footer {
 
     .heading h1 {
         font-size: 24px;
+    }
+
+    header h2 {
+        font-size: 22px;
+    }
+
+    .card {
+        padding: 18px;
     }
 }
 </style>
@@ -257,23 +248,24 @@ footer {
                 <h2>Leaf Image Analysis</h2>
 
                 <div class="leaf-area">
-                    <img src="data:image/jpeg;base64,{{ image_data }}"
-                         alt="Uploaded Plant Leaf">
-
-                    <div class="marker one"></div>
-                    <div class="marker two"></div>
-                    <div class="marker three"></div>
+                    <img
+                        src="data:image/jpeg;base64,{{ image_data }}"
+                        alt="Uploaded Plant Leaf">
                 </div>
 
                 <p class="marker-label">
-                    ◯ Illustrative visual markers – not AI-confirmed disease locations.
+                    Uploaded leaf image used for AI prediction.
                 </p>
             </div>
 
             <div class="card">
                 <h2>Prediction Score Analysis</h2>
+
                 <div class="chart-box">
                     <canvas id="barChart"></canvas>
+                    <p id="barFallback" hidden>
+                        Chart is unavailable. Please check your internet connection.
+                    </p>
                 </div>
             </div>
 
@@ -296,7 +288,10 @@ footer {
                 </div>
 
                 <div class="progress">
-                    <div class="progress-fill"></div>
+                    <div
+                        class="progress-fill"
+                        style="width: {{ confidence }}%;">
+                    </div>
                 </div>
 
                 <div class="stat">
@@ -312,8 +307,12 @@ footer {
 
             <div class="card">
                 <h2>Prediction Distribution</h2>
+
                 <div class="chart-box">
                     <canvas id="pieChart"></canvas>
+                    <p id="pieFallback" hidden>
+                        Chart is unavailable. Please check your internet connection.
+                    </p>
                 </div>
             </div>
 
@@ -329,26 +328,48 @@ footer {
         <p>{{ disease_info.about }}</p>
 
         <h3>Possible Causes</h3>
-        <p>{{ disease_info.causes }}</p>
+        <ul>
+            {% for item in disease_info.causes %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
 
         <h3>Symptoms</h3>
-        <p>{{ disease_info.symptoms }}</p>
+        <ul>
+            {% for item in disease_info.symptoms %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
 
         <h3>How It Spreads</h3>
         <p>{{ disease_info.spread }}</p>
 
         <h3>Prevention</h3>
-        <p>{{ disease_info.prevention }}</p>
+        <ul>
+            {% for item in disease_info.prevention %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
 
         <h3>Treatment & Fertilizers</h3>
-        <p>{{ disease_info.treatment }}</p>
+        <ul>
+            {% for item in disease_info.treatment %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
 
         <h3>Farmer Care Tips</h3>
-        <p>{{ disease_info.tips }}</p>
+        <ul>
+            {% for item in disease_info.tips %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
 
     </div>
 
-    <a href="/upload" class="back-button">← Analyze Another Leaf</a>
+    <a href="/upload" class="back-button">
+        ← Analyze Another Leaf
+    </a>
 
 </div>
 
@@ -357,72 +378,76 @@ footer {
 </footer>
 
 <script>
-
 const labels = {{ chart_labels | tojson }};
 const values = {{ chart_values | tojson }};
 
-new Chart(document.getElementById("barChart"), {
-    type: "bar",
-    data: {
-        labels: labels,
-        datasets: [{
-            label: "Prediction Score (%)",
-            data: values,
-            backgroundColor: [
-                "#267447",
-                "#55a879",
-                "#82bd91",
-                "#a6d0ad",
-                "#c5dfc9"
-            ],
-            borderRadius: 7
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        indexAxis: "y",
-        scales: {
-            x: {
-                beginAtZero: true,
-                max: 100,
-                title: {
-                    display: true,
-                    text: "Score (%)"
+const colors = [
+    "#267447",
+    "#55a879",
+    "#82bd91",
+    "#a6d0ad",
+    "#c5dfc9"
+];
+
+if (typeof Chart !== "undefined") {
+
+    const barCanvas = document.getElementById("barChart");
+    const pieCanvas = document.getElementById("pieChart");
+
+    new Chart(barCanvas, {
+        type: "bar",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Prediction Score (%)",
+                data: values,
+                backgroundColor: colors,
+                borderRadius: 7
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: "y",
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: "Score (%)"
+                    }
                 }
             }
         }
-    }
-});
+    });
 
-new Chart(document.getElementById("pieChart"), {
-    type: "doughnut",
-    data: {
-        labels: labels,
-        datasets: [{
-            data: values,
-            backgroundColor: [
-                "#267447",
-                "#55a879",
-                "#82bd91",
-                "#a6d0ad",
-                "#c5dfc9"
-            ],
-            borderWidth: 2,
-            borderColor: "#ffffff"
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-            legend: {
-                position: "bottom"
+    new Chart(pieCanvas, {
+        type: "doughnut",
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                backgroundColor: colors,
+                borderWidth: 2,
+                borderColor: "#ffffff"
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
             }
         }
-    }
-});
+    });
 
+} else {
+    document.getElementById("barFallback").hidden = false;
+    document.getElementById("pieFallback").hidden = false;
+}
 </script>
 
 </body>
