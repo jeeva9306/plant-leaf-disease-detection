@@ -982,15 +982,18 @@ def predict():
         )
 
     except Exception as e:
-    import traceback
-    traceback.print_exc()
-    return f"""
-    <h2>PlantCare AI - Error</h2>
-    <p>Something went wrong while displaying the result.</p>
-    <pre>{e}</pre>
-    """, 500
+        import traceback
+        traceback.print_exc()
+        return f"""
+        <h2>PlantCare AI - Error</h2>
+        <p>Something went wrong while displaying the result.</p>
+        <pre>{e}</pre>
+        """, 500
+
     finally:
         if os.path.exists(image_path):
             os.remove(image_path)
+
+
 if __name__ == "__main__":
     app.run(debug=True)
