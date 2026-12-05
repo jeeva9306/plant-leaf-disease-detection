@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>PlantCare AI - Analysis Report</title>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<title>PlantCare AI - Disease Result</title>
 
 <style>
 * {
@@ -18,353 +16,189 @@
 body {
     font-family: Arial, sans-serif;
     background: #edf5ed;
-    color: #203b2a;
+    color: #254331;
+    line-height: 1.7;
 }
 
 header {
     background: #174b30;
     color: white;
-    padding: 22px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
+    padding: 22px;
+    text-align: center;
 }
 
-header h2 {
-    font-size: 25px;
+header h1 {
+    font-size: 27px;
 }
 
 header span {
-    color: #b8e7c5;
+    color: #a8e6b8;
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 900px;
     margin: 35px auto;
-    padding: 0 20px;
+    padding: 0 18px;
 }
 
-.heading {
-    margin-bottom: 25px;
-}
-
-.heading h1 {
-    font-size: 30px;
-    color: #174b30;
-    margin-bottom: 8px;
-}
-
-.heading p {
-    color: #6b806f;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 22px;
-}
-
-.card {
+.result-card {
     background: white;
-    border-radius: 16px;
-    padding: 24px;
-    box-shadow: 0 5px 20px rgba(25, 70, 40, 0.07);
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
     margin-bottom: 22px;
 }
 
-.card h2 {
-    font-size: 20px;
-    margin-bottom: 18px;
+.result-card h2 {
     color: #205b37;
+    margin-bottom: 15px;
 }
 
-.leaf-area {
-    width: 100%;
-    background: #e5f1e5;
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.leaf-area img {
-    display: block;
-    width: 100%;
-    max-height: 430px;
-    object-fit: contain;
-}
-
-.marker-label {
-    color: #a34535;
-    font-size: 12px;
-    margin-top: 12px;
-    line-height: 1.5;
-}
-
-.result-name {
-    background: #e8f5eb;
-    padding: 20px;
+.disease-name {
+    background: #e5f4e9;
+    padding: 22px;
     border-radius: 12px;
     margin-bottom: 18px;
+}
+
+.disease-name h2 {
+    font-size: 25px;
+    margin-top: 8px;
     overflow-wrap: anywhere;
 }
 
-.result-name small {
-    color: #66806d;
-}
-
-.result-name h2 {
-    margin: 8px 0 0;
-    font-size: 22px;
-    color: #174b30;
-}
-
 .confidence {
-    font-size: 42px;
+    color: #25804a;
+    font-size: 30px;
     font-weight: bold;
-    color: #24804b;
-    margin: 10px 0;
 }
 
-.progress {
-    width: 100%;
-    height: 12px;
-    background: #e1ebe2;
-    border-radius: 20px;
-    overflow: hidden;
+.info-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
-.progress-fill {
-    height: 100%;
-    background: #32965a;
-    border-radius: 20px;
+.info-card h3 {
+    color: #267447;
+    margin-bottom: 10px;
 }
 
-.stat {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 12px;
-    color: #617467;
-    font-size: 14px;
-}
-
-.chart-box {
-    position: relative;
-    height: 290px;
-    width: 100%;
-}
-
-.info-section {
-    margin-top: 22px;
-}
-
-.info-section h3 {
-    color: #24623c;
-    margin: 22px 0 10px;
-}
-
-.info-section p,
-.info-section li {
-    line-height: 1.8;
+.info-card p {
     color: #53665a;
 }
 
-.info-section ul {
-    padding-left: 22px;
+.info-card ul {
+    padding-left: 23px;
+    color: #53665a;
 }
 
-.note {
-    background: #fff7e6;
-    border-left: 4px solid #d5a13d;
-    padding: 13px;
-    border-radius: 7px;
-    color: #765c28;
-    font-size: 13px;
-    line-height: 1.6;
-    margin-top: 14px;
+.info-card li {
+    margin-bottom: 7px;
 }
 
 .back-button {
     display: inline-block;
     background: #205b37;
     color: white;
-    padding: 13px 24px;
+    padding: 13px 25px;
+    border-radius: 8px;
     text-decoration: none;
-    border-radius: 9px;
-    margin-top: 15px;
-    transition: 0.3s;
-}
-
-.back-button:hover {
-    background: #123d26;
+    margin: 10px 0 30px;
 }
 
 footer {
     text-align: center;
-    padding: 25px;
+    padding: 22px;
     color: #728477;
-    font-size: 14px;
 }
 
-@media(max-width: 800px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .heading h1 {
-        font-size: 24px;
-    }
-
-    header h2 {
-        font-size: 22px;
-    }
-
-    .card {
-        padding: 18px;
-    }
-}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h2>🌿 PlantCare <span>AI</span></h2>
-    <p>Scientific Plant Disease Analysis</p>
+    <h1>🌿 PlantCare <span>AI</span></h1>
+    <p>Plant Leaf Disease Detection System</p>
 </header>
 
 <div class="container">
 
-    <div class="heading">
-        <h1>Plant Health Analysis Dashboard</h1>
-        <p>AI-powered plant leaf disease identification report</p>
-    </div>
+    <div class="result-card">
 
-    <div class="grid">
+        <h2>🌱 Disease Detection Result</h2>
 
-        <div>
-
-            <div class="card">
-                <h2>Leaf Image Analysis</h2>
-
-                <div class="leaf-area">
-                    <img
-                        src="data:image/jpeg;base64,{{ image_data }}"
-                        alt="Uploaded Plant Leaf">
-                </div>
-
-                <p class="marker-label">
-                    Uploaded leaf image used for AI prediction.
-                </p>
-            </div>
-
-            <div class="card">
-                <h2>Prediction Score Analysis</h2>
-
-                <div class="chart-box">
-                    <canvas id="barChart"></canvas>
-                    <p id="barFallback" hidden>
-                        Chart is unavailable. Please check your internet connection.
-                    </p>
-                </div>
-            </div>
-
+        <div class="disease-name">
+            <p>IDENTIFIED CONDITION</p>
+            <h2>{{ disease_name }}</h2>
         </div>
 
-        <div>
+        <p>AI Model Confidence</p>
+        <div class="confidence">{{ confidence }}%</div>
 
-            <div class="card">
-                <h2>AI Prediction Result</h2>
-
-                <div class="result-name">
-                    <small>IDENTIFIED CONDITION</small>
-                    <h2>{{ disease_name }}</h2>
-                </div>
-
-                <p>Model Confidence Score</p>
-
-                <div class="confidence">
-                    {{ confidence }}%
-                </div>
-
-                <div class="progress">
-                    <div
-                        class="progress-fill"
-                        style="width: {{ confidence }}%;">
-                    </div>
-                </div>
-
-                <div class="stat">
-                    <span>AI Model Analysis</span>
-                    <strong>{{ confidence }}%</strong>
-                </div>
-
-                <div class="note">
-                    This percentage is the model's prediction score.
-                    It is not a guarantee of the actual plant condition.
-                </div>
-            </div>
-
-            <div class="card">
-                <h2>Prediction Distribution</h2>
-
-                <div class="chart-box">
-                    <canvas id="pieChart"></canvas>
-                    <p id="pieFallback" hidden>
-                        Chart is unavailable. Please check your internet connection.
-                    </p>
-                </div>
-            </div>
-
-        </div>
+        <p style="color:#718477; font-size:13px; margin-top:8px;">
+            This is the model's prediction score, not a guarantee
+            of the actual plant condition.
+        </p>
 
     </div>
 
-    <div class="card info-section">
-
-        <h2>Scientific Disease Information</h2>
-
+    <div class="info-card">
         <h3>About This Disease</h3>
         <p>{{ disease_info.about }}</p>
+    </div>
 
+    <div class="info-card">
         <h3>Possible Causes</h3>
         <ul>
-            {% for item in disease_info.causes %}
+        {% for item in disease_info.causes %}
             <li>{{ item }}</li>
-            {% endfor %}
+        {% endfor %}
         </ul>
+    </div>
 
+    <div class="info-card">
         <h3>Symptoms</h3>
         <ul>
-            {% for item in disease_info.symptoms %}
+        {% for item in disease_info.symptoms %}
             <li>{{ item }}</li>
-            {% endfor %}
+        {% endfor %}
         </ul>
+    </div>
 
+    <div class="info-card">
         <h3>How It Spreads</h3>
         <p>{{ disease_info.spread }}</p>
+    </div>
 
+    <div class="info-card">
         <h3>Prevention</h3>
         <ul>
-            {% for item in disease_info.prevention %}
+        {% for item in disease_info.prevention %}
             <li>{{ item }}</li>
-            {% endfor %}
+        {% endfor %}
         </ul>
+    </div>
 
+    <div class="info-card">
         <h3>Treatment & Fertilizers</h3>
         <ul>
-            {% for item in disease_info.treatment %}
+        {% for item in disease_info.treatment %}
             <li>{{ item }}</li>
-            {% endfor %}
+        {% endfor %}
         </ul>
+    </div>
 
+    <div class="info-card">
         <h3>Farmer Care Tips</h3>
         <ul>
-            {% for item in disease_info.tips %}
+        {% for item in disease_info.tips %}
             <li>{{ item }}</li>
-            {% endfor %}
+        {% endfor %}
         </ul>
-
     </div>
 
     <a href="/upload" class="back-button">
@@ -376,79 +210,6 @@ footer {
 <footer>
     PlantCare AI | Plant Leaf Disease Detection and Identification System
 </footer>
-
-<script>
-const labels = {{ chart_labels | tojson }};
-const values = {{ chart_values | tojson }};
-
-const colors = [
-    "#267447",
-    "#55a879",
-    "#82bd91",
-    "#a6d0ad",
-    "#c5dfc9"
-];
-
-if (typeof Chart !== "undefined") {
-
-    const barCanvas = document.getElementById("barChart");
-    const pieCanvas = document.getElementById("pieChart");
-
-    new Chart(barCanvas, {
-        type: "bar",
-        data: {
-            labels: labels,
-            datasets: [{
-                label: "Prediction Score (%)",
-                data: values,
-                backgroundColor: colors,
-                borderRadius: 7
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            indexAxis: "y",
-            scales: {
-                x: {
-                    beginAtZero: true,
-                    max: 100,
-                    title: {
-                        display: true,
-                        text: "Score (%)"
-                    }
-                }
-            }
-        }
-    });
-
-    new Chart(pieCanvas, {
-        type: "doughnut",
-        data: {
-            labels: labels,
-            datasets: [{
-                data: values,
-                backgroundColor: colors,
-                borderWidth: 2,
-                borderColor: "#ffffff"
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    position: "bottom"
-                }
-            }
-        }
-    });
-
-} else {
-    document.getElementById("barFallback").hidden = false;
-    document.getElementById("pieFallback").hidden = false;
-}
-</script>
 
 </body>
 </html>
