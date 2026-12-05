@@ -971,16 +971,22 @@ def predict():
 
         disease_info = DISEASE_PROFILES[profile_key]
 
-        return render_template(
-            "result.html",
-            disease_name=disease_name,
-            disease_info=disease_info,
-            confidence=confidence,
-            image_data=image_data,
-            chart_labels=chart_labels,
-            chart_values=chart_values
-        )
-
+        return f"""
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PlantCare AI Test</title>
+</head>
+<body style="background:#edf5ed; text-align:center; padding:50px; font-family:Arial;">
+    <h1 style="color:green;">🌿 PlantCare AI</h1>
+    <h2>Prediction Successful!</h2>
+    <h2>{disease_name}</h2>
+    <h3>Confidence: {confidence}%</h3>
+    <p>Your AI model is working.</p>
+    <a href="/upload">Analyze Another Leaf</a>
+</body>
+</html>
+"""
     except Exception as e:
         import traceback
         traceback.print_exc()
