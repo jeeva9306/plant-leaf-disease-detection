@@ -916,13 +916,26 @@ def predict():
     try:
         file.save(image_path)
 
-        image = Image.open(image_path).convert("RGB")
-        image = image.resize((224, 224))
+        original_image = Image.open(image_path).convert("RGB")
+
+        # Save image for displaying in result page
+        from io import BytesIO
+
+        buffer = BytesIO()
+        original_image.save(buffer, format="JPEG")
+
+        image_data = base64.b64encode(
+            buffer.getvalue()
+        ).decode("utf-8")
+
+        # Prepare image for AI prediction
+        image = original_image.resize((224, 224))
 
         image_array = np.array(image) / 255.0
         image_array = np.expand_dims(image_array, axis=0)
 
         prediction = model.predict(image_array, verbose=0)
+
         predicted_class = int(np.argmax(prediction))
 
         raw_class_name = class_names[predicted_class]
@@ -933,22 +946,47 @@ def predict():
             .replace("_", " ")
         )
 
-        profile_key = CLASS_PROFILE.get(raw_class_name, "healthy")
+        confidence = round(
+            float(prediction[0][predicted_class]) * 100, 2
+        )
+
+        # Top 5 predictions for charts
+        top_indices = np.argsort(prediction[0])[-5:][::-1]
+
+        chart_labels = [
+            class_names[int(i)]
+            .replace("___", " - ")
+            .replace("_", " ")
+            for i in top_indices
+        ]
+
+        chart_values = [
+            round(float(prediction[0][int(i)]) * 100, 2)
+            for i in top_indices
+        ]
+
+        profile_key = CLASS_PROFILE.get(
+            raw_class_name, "healthy"
+        )
+
         disease_info = DISEASE_PROFILES[profile_key]
 
         return render_template(
             "result.html",
             disease_name=disease_name,
-            disease_info=disease_info
+            disease_info=disease_info,
+            confidence=confidence,
+            image_data=image_data,
+            chart_labels=chart_labels,
+            chart_values=chart_values
         )
 
     except Exception as e:
+        print("Prediction Error:", e)
         return "Unable to analyze this image. Please try another leaf image."
 
     finally:
         if os.path.exists(image_path):
             os.remove(image_path)
-
-
 if __name__ == "__main__":
     app.run(debug=True)
