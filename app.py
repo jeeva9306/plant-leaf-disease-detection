@@ -982,9 +982,13 @@ def predict():
         )
 
     except Exception as e:
-        print("Prediction Error:", e)
-        return "Unable to analyze this image. Please try another leaf image."
-
+    import traceback
+    traceback.print_exc()
+    return f"""
+    <h2>PlantCare AI - Error</h2>
+    <p>Something went wrong while displaying the result.</p>
+    <pre>{e}</pre>
+    """, 500
     finally:
         if os.path.exists(image_path):
             os.remove(image_path)
