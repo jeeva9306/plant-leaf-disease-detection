@@ -31,7 +31,29 @@ def upload():
 def info():
     return render_template("info.html")
 
+@app.route("/about")
+def about():
+    return render_template("about.html")
 
+
+@app.route("/project")
+def project():
+    return render_template("project.html")
+
+
+@app.route("/how")
+def how():
+    return render_template("how.html")
+
+
+@app.route("/technology")
+def technology():
+    return render_template("technology.html")
+
+
+@app.route("/contact")
+def contact():
+    return render_template("contact.html")
 @app.route("/predict", methods=["POST"])
 def predict():
     file = request.files.get("leaf_image")
