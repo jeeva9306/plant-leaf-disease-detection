@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>PlantCare AI</title>
+    <title>PlantCare AI - Plant Leaf Disease Detection</title>
 
     <style>
         * {
@@ -15,234 +15,244 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #eaf5e8, #d5e9d2);
             min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            background:
+                radial-gradient(circle at 10% 85%, #c9e3bd 0%, transparent 35%),
+                radial-gradient(circle at 90% 15%, #d9ebcf 0%, transparent 38%),
+                linear-gradient(135deg, #f4f9ef, #e1efd9, #edf5e8);
+        }
+
+        /* Header */
+        header {
+            width: 100%;
+            min-height: 85px;
+            padding: 18px 5%;
+            background: rgba(255, 255, 255, 0.88);
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
+            gap: 25px;
+            box-shadow: 0 3px 18px rgba(30, 75, 45, 0.08);
+            position: relative;
+            z-index: 5;
         }
 
-        .container {
-            text-align: center;
-            padding: 30px;
-        }
-
-        .logo {
-            font-size: 38px;
+        .header-logo {
+            font-size: 25px;
             font-weight: bold;
             color: #245b3b;
-            margin-bottom: 20px;
+            white-space: nowrap;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 25px;
+            white-space: nowrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #385b46;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #79a96c;
+        }
+
+        /* Main Section */
+        .container {
+            min-height: calc(100vh - 85px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-title {
+            font-size: 55px;
+            font-weight: bold;
+            color: #245b3b;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
         }
 
         .subtitle {
             color: #617966;
-            font-size: 17px;
+            font-size: 19px;
             margin-bottom: 40px;
+            letter-spacing: 0.5px;
         }
 
+        /* Button */
         .get-started {
             display: inline-block;
-            background: #28613e;
+            background: linear-gradient(135deg, #28613e, #174b2d);
             color: white;
             text-decoration: none;
             padding: 17px 48px;
             border-radius: 35px;
             font-size: 18px;
             font-weight: bold;
-            box-shadow: 0 8px 20px rgba(40, 97, 62, 0.2);
+            box-shadow: 0 10px 25px rgba(30, 90, 45, 0.22);
             transition: 0.3s;
         }
 
         .get-started:hover {
-            background: #19482c;
+            background: #174b2d;
             transform: translateY(-4px);
         }
 
-        @media(max-width: 600px) {
-            .logo {
-                font-size: 30px;
+        /* Decorative Leaves */
+        .leaf {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+            z-index: 1;
+            opacity: 0.17;
+        }
+
+        .leaf-one {
+            top: 125px;
+            right: 25px;
+            font-size: 145px;
+            transform: rotate(-35deg);
+        }
+
+        .leaf-two {
+            bottom: 20px;
+            left: 20px;
+            font-size: 155px;
+            transform: rotate(35deg);
+        }
+
+        .leaf-three {
+            bottom: 80px;
+            right: 12%;
+            font-size: 85px;
+            transform: rotate(25deg);
+        }
+
+        /* Laptop */
+        @media (max-width: 1100px) {
+            header {
+                padding-left: 3%;
+                padding-right: 3%;
+                gap: 15px;
+            }
+
+            .header-logo {
+                font-size: 21px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                padding: 16px 10px;
+                gap: 16px;
+            }
+
+            .header-logo {
+                font-size: 23px;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 13px 18px;
+                white-space: normal;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .container {
+                min-height: 65vh;
+                padding: 35px 15px;
+            }
+
+            .main-title {
+                font-size: 35px;
             }
 
             .subtitle {
                 font-size: 15px;
+                line-height: 1.6;
+                margin-bottom: 30px;
+            }
+
+            .get-started {
+                padding: 15px 35px;
+                font-size: 16px;
+            }
+
+            .leaf-one {
+                font-size: 85px;
+                right: -15px;
+            }
+
+            .leaf-two {
+                font-size: 95px;
+                left: -15px;
+            }
+
+            .leaf-three {
+                font-size: 55px;
             }
         }
-        header {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    background: white;
-    padding: 20px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #245b3b;
-}
-
-nav a {
-    text-decoration: none;
-    color: #385b46;
-    margin-left: 20px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #76a879;
-    @media (max-width: 600px) {
-    header {
-        position: absolute;
-        flex-direction: column;
-        justify-content: center;
-        padding: 15px 10px;
-        gap: 16px;
-    }
-
-    header .logo {
-        font-size: 25px;
-    }
-
-    nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-        gap: 12px 18px;
-        width: 100%;
-    }
-
-    nav a {
-        margin: 0;
-        font-size: 13px;
-    }
-
-    .container {
-        padding: 30px 15px;
-        @media (max-width: 600px) {
-    body {
-        padding-top: 150px;
-        align-items: flex-start;
-    }
-
-    .container {
-        width: 100%;
-        min-height: calc(100vh - 150px);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .container .logo {
-        display: none;
-    }
-
-    .subtitle {
-        margin-bottom: 30px;
-        line-height: 1.5;
-    }
-}
-    }
-}
-}
-        body {
-    background:
-        radial-gradient(ellipse at top right, #d8efc7 0%, transparent 38%),
-        radial-gradient(ellipse at bottom left, #cce8b5 0%, transparent 40%),
-        linear-gradient(135deg, #f4fbea, #e0f2d5, #f0f9e9);
-    position: relative;
-    overflow-x: hidden;
-}
-
-body::before {
-    content: "🌿";
-    position: absolute;
-    top: 150px;
-    right: -25px;
-    font-size: 130px;
-    opacity: 0.18;
-    transform: rotate(-25deg);
-    pointer-events: none;
-}
-
-body::after {
-    content: "🌿";
-    position: absolute;
-    bottom: 15px;
-    left: -30px;
-    font-size: 150px;
-    opacity: 0.18;
-    transform: rotate(35deg);
-    pointer-events: none;
-}
-
-header, .container {
-    position: relative;
-    z-index: 2;
-}
-        body::before {
-    content: "🍃";
-    position: absolute;
-    top: 130px;
-    right: -15px;
-    font-size: 145px;
-    opacity: 0.22;
-    transform: rotate(-35deg);
-    pointer-events: none;
-}
-
-body::after {
-    content: "🍃";
-    position: absolute;
-    bottom: 10px;
-    left: -25px;
-    font-size: 160px;
-    opacity: 0.22;
-    transform: rotate(35deg);
-    pointer-events: none;
-}
-        .container {
-    position: relative;
-    z-index: 2;
-}
-
-.get-started {
-    background: linear-gradient(135deg, #28613e, #174b2d);
-    box-shadow: 0 10px 25px rgba(30, 90, 45, 0.22);
-}
-
-.get-started:hover {
-    background: #174b2d;
-}
     </style>
 </head>
 
 <body>
+
+    <!-- Decorative Leaves -->
+    <div class="leaf leaf-one">🌿</div>
+    <div class="leaf leaf-two">🍃</div>
+    <div class="leaf leaf-three">🌿</div>
+
+    <!-- Header -->
     <header>
-    <div class="logo">🌿 PlantCare AI</div>
 
-    <nav>
-    <a href="/">Home</a>
-    <a href="/about">About</a>
-    <a href="/project">About This Project</a>
-    <a href="/how">It Works</a>
-    <a href="/technology">Technologies Used</a>
-    <a href="/contact">Contact</a>
-</nav>
-</header>
+        <div class="header-logo">🌿 PlantCare AI</div>
 
-    <div class="container">
+        <nav>
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/project">About This Project</a>
+            <a href="/how">It Works</a>
+            <a href="/technology">Technologies Used</a>
+            <a href="/contact">Contact</a>
+        </nav>
 
-        <div class="logo">🌿 PlantCare AI</div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <h1 class="main-title">PlantCare AI</h1>
 
         <p class="subtitle">
             Plant Leaf Disease Detection System
@@ -252,7 +262,7 @@ body::after {
             Get Started →
         </a>
 
-    </div>
+    </main>
 
 </body>
 </html>
