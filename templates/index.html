@@ -127,6 +127,30 @@ nav a:hover {
 
     .container {
         padding: 30px 15px;
+        @media (max-width: 600px) {
+    body {
+        padding-top: 150px;
+        align-items: flex-start;
+    }
+
+    .container {
+        width: 100%;
+        min-height: calc(100vh - 150px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container .logo {
+        display: none;
+    }
+
+    .subtitle {
+        margin-bottom: 30px;
+        line-height: 1.5;
+    }
+}
     }
 }
 }
